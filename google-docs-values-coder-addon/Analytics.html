@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <meta charset="utf-8">
+    <title>Coding Analytics Report</title>
+    <style>
+      body {
+        font-family: 'Google Sans', Arial, sans-serif;
+        font-size: 13px;
+        margin: 0;
+        padding: 20px;
+        background-color: #fafafa;
+      }
+      
+      .header {
+        background: linear-gradient(135deg, #34a853, #4285f4);
+        color: white;
+        padding: 20px;
+        margin: -20px -20px 20px -20px;
+        border-radius: 0 0 8px 8px;
+      }
+      
+      .summary-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      
+      .card {
+        background: white;
+        border-radius: 8px;
+        padding: 16px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        text-align: center;
+      }
+      
+      .card-number {
+        font-size: 24px;
+        font-weight: 600;
+        color: #4285f4;
+        margin-bottom: 4px;
+      }
+      
+      .card-label {
+        font-size: 12px;
+        color: #666;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+      
+      .section {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      }
+      
+      .section h3 {
+        margin: 0 0 16px 0;
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+      }
+      
+      .value-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 12px;
+        background: #f8f9fa;
+        border-radius: 4px;
+        margin-bottom: 4px;
+      }
+      
+      .value-name {
+        font-weight: 500;
+        color: #333;
+      }
+      
+      .value-count {
+        background: #e8f0fe;
+        color: #4285f4;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      
+      .tension-item {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 12px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+      }
+      
+      .tension-stats {
+        display: flex;
+        gap: 16px;
+        margin-top: 8px;
+        font-size: 12px;
+      }
+      
+      .tension-positive {
+        color: #28a745;
+      }
+      
+      .tension-negative {
+        color: #dc3545;
+      }
+      
+      .spectrum-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+      }
+      
+      .spectrum-table th,
+      .spectrum-table td {
+        padding: 8px 12px;
+        text-align: left;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      
+      .spectrum-table th {
+        background-color: #f8f9fa;
+        font-weight: 500;
+        font-size: 12px;
+      }
+      
+      .spectrum-rating {
+        font-weight: 600;
+        font-family: monospace;
+      }
+      
+      .spectrum-bar {
+        display: inline-block;
+        height: 4px;
+        background-color: #4285f4;
+        border-radius: 2px;
+        margin-left: 8px;
+      }
+      
+      .role-chart {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      
+      .role-bar {
+        flex: 1;
+        height: 20px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 500;
+        color: white;
+      }
+      
+      .role-interviewee {
+        background-color: #4285f4;
+      }
+      
+      .role-supervisor {
+        background-color: #34a853;
+      }
+      
+      .role-peer {
+        background-color: #fbbc04;
+        color: #333;
+      }
+      
+      .role-unknown {
+        background-color: #9aa0a6;
+      }
+      
+      .rating-distribution {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        margin-top: 12px;
+      }
+      
+      .rating-item {
+        text-align: center;
+        padding: 8px 4px;
+        border-radius: 4px;
+        font-size: 11px;
+      }
+      
+      .rating-positive {
+        background-color: #e8f5e8;
+        color: #2e7d2e;
+      }
+      
+      .rating-negative {
+        background-color: #ffebee;
+        color: #c62828;
+      }
+      
+      .rating-neutral {
+        background-color: #f5f5f5;
+        color: #666;
+      }
+      
+      .no-data {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+        font-style: italic;
+      }
+      
+      .export-buttons {
+        display: flex;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      
+      .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        font-weight: 500;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.2s ease;
+      }
+      
+      .btn-primary {
+        background: #4285f4;
+        color: white;
+      }
+      
+      .btn-primary:hover {
+        background: #3367d6;
+      }
+      
+      .btn-secondary {
+        background: #f8f9fa;
+        color: #333;
+        border: 1px solid #d1d3d4;
+      }
+      
+      .btn-secondary:hover {
+        background: #e8eaed;
+      }
+    </style>
+  </head>
+  
+  <body>
+    <div class="header">
+      <h1>Coding Analytics Report</h1>
+      <p>Generated on <?= new Date().toLocaleDateString() ?></p>
+    </div>
+    
+    <div class="summary-cards">
+      <div class="card">
+        <div class="card-number"><?= report.summary.totalCodings || 0 ?></div>
+        <div class="card-label">Total Codings</div>
+      </div>
+      <div class="card">
+        <div class="card-number"><?= report.summary.uniqueValues || 0 ?></div>
+        <div class="card-label">Unique Values</div>
+      </div>
+      <div class="card">
+        <div class="card-number"><?= report.summary.codingVelocity || 0 ?></div>
+        <div class="card-label">Codings/Day</div>
+      </div>
+      <div class="card">
+        <div class="card-number"><?= report.summary.dateRange ? report.summary.dateRange.spanDays : 0 ?></div>
+        <div class="card-label">Days Active</div>
+      </div>
+    </div>
+    
+    <? if (report.highFrequency && report.highFrequency.length > 0) { ?>
+    <div class="section">
+      <h3>High Frequency Values (3+ occurrences)</h3>
+      <? report.highFrequency.forEach(function(item) { ?>
+        <div class="value-item">
+          <span class="value-name"><?= item.value ?></span>
+          <span class="value-count"><?= item.count ?></span>
+        </div>
+      <? }); ?>
+    </div>
+    <? } ?>
+    
+    <? if (report.moderateFrequency && report.moderateFrequency.length > 0) { ?>
+    <div class="section">
+      <h3>Moderate Frequency Values (2 occurrences)</h3>
+      <? report.moderateFrequency.forEach(function(item) { ?>
+        <div class="value-item">
+          <span class="value-name"><?= item.value ?></span>
+          <span class="value-count"><?= item.count ?></span>
+        </div>
+      <? }); ?>
+    </div>
+    <? } ?>
+    
+    <? if (report.valueTensions && report.valueTensions.length > 0) { ?>
+    <div class="section">
+      <h3>Value Tensions</h3>
+      <p style="color: #666; font-size: 12px; margin-bottom: 16px;">Values with both positive and negative ratings</p>
+      <? report.valueTensions.forEach(function(tension) { ?>
+        <div class="tension-item">
+          <div class="value-name"><?= tension.value ?></div>
+          <div class="tension-stats">
+            <span class="tension-positive">Positive: <?= tension.positiveCodings ?></span>
+            <span class="tension-negative">Negative: <?= tension.negativeCodings ?></span>
+            <span>Tension Ratio: <?= Math.round(tension.tensionRatio * 100) ?>%</span>
+          </div>
+        </div>
+      <? }); ?>
+    </div>
+    <? } ?>
+    
+    <? if (report.behavioralSpectrum) { ?>
+    <div class="section">
+      <h3>Behavioral Spectrum: <?= report.behavioralSpectrum.value ?></h3>
+      <table class="spectrum-table">
+        <tr>
+          <th>Rating</th>
+          <th>Label</th>
+          <th>Count</th>
+          <th>Distribution</th>
+        </tr>
+        <? report.behavioralSpectrum.ratings.forEach(function(rating) { ?>
+          <tr>
+            <td class="spectrum-rating"><?= rating.rating ?></td>
+            <td><?= rating.label ?></td>
+            <td><?= rating.count ?></td>
+            <td>
+              <?= rating.percentage ?>%
+              <? if (rating.percentage > 0) { ?>
+                <div class="spectrum-bar" style="width: <?= rating.percentage ?>px;"></div>
+              <? } ?>
+            </td>
+          </tr>
+        <? }); ?>
+      </table>
+    </div>
+    <? } ?>
+    
+    <? if (report.roleDistribution && Object.keys(report.roleDistribution).length > 0) { ?>
+    <div class="section">
+      <h3>Role Distribution</h3>
+      <div class="role-chart">
+        <? Object.entries(report.roleDistribution).forEach(function([role, percentage]) { ?>
+          <? if (percentage > 0) { ?>
+            <div class="role-bar role-<?= role ?>" style="flex-basis: <?= percentage ?>%;">
+              <?= role ?> (<?= percentage ?>%)
+            </div>
+          <? } ?>
+        <? }); ?>
+      </div>
+    </div>
+    <? } ?>
+    
+    <? if (report.ratingDistribution && Object.keys(report.ratingDistribution).length > 0) { ?>
+    <div class="section">
+      <h3>Overall Rating Distribution</h3>
+      <div class="rating-distribution">
+        <? ['-3', '-2', '-1', '0', '+1', '+2', '+3'].forEach(function(rating) { ?>
+          <? var percentage = report.ratingDistribution[rating] || 0; ?>
+          <? var cssClass = parseInt(rating) > 0 ? 'positive' : parseInt(rating) < 0 ? 'negative' : 'neutral'; ?>
+          <div class="rating-item rating-<?= cssClass ?>">
+            <div style="font-weight: 600;"><?= rating ?></div>
+            <div><?= percentage ?>%</div>
+          </div>
+        <? }); ?>
+      </div>
+    </div>
+    <? } ?>
+    
+    <? if (report.singleOccurrence && report.singleOccurrence.length > 0) { ?>
+    <div class="section">
+      <h3>Single Occurrence Values</h3>
+      <div style="color: #666; font-size: 12px; margin-bottom: 12px;">
+        Values that appeared only once (<?= report.singleOccurrence.length ?> total)
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+        <? report.singleOccurrence.slice(0, 10).forEach(function(item) { ?>
+          <span style="background: #f1f3f4; padding: 4px 8px; border-radius: 12px; font-size: 11px;">
+            <?= item.value ?>
+          </span>
+        <? }); ?>
+        <? if (report.singleOccurrence.length > 10) { ?>
+          <span style="color: #666; font-size: 11px; padding: 4px 8px;">
+            +<?= report.singleOccurrence.length - 10 ?> more
+          </span>
+        <? } ?>
+      </div>
+    </div>
+    <? } ?>
+    
+    <? if (report.summary.totalCodings === 0) { ?>
+    <div class="section">
+      <div class="no-data">
+        No coding data available yet.<br>
+        Start coding values in your document to see analytics.
+      </div>
+    </div>
+    <? } ?>
+    
+    <div class="export-buttons">
+      <button class="btn btn-primary" onclick="exportData('full')">Export Full Report</button>
+      <button class="btn btn-secondary" onclick="exportData('summary')">Export Summary</button>
+      <button class="btn btn-secondary" onclick="clearData()">Clear Analytics</button>
+    </div>
+    
+    <script>
+      function exportData(type) {
+        google.script.run
+          .withSuccessHandler(handleExportSuccess)
+          .withFailureHandler(handleExportError)
+          .exportAnalyticsData();
+      }
+      
+      function clearData() {
+        if (confirm('Are you sure you want to clear all analytics data? This cannot be undone.')) {
+          google.script.run
+            .withSuccessHandler(handleClearSuccess)
+            .withFailureHandler(handleClearError)
+            .clearAnalyticsData();
+        }
+      }
+      
+      function handleExportSuccess(result) {
+        if (result.success) {
+          alert('Analytics data exported successfully!');
+        } else {
+          alert('Export failed: ' + (result.error || 'Unknown error'));
+        }
+      }
+      
+      function handleExportError(error) {
+        alert('Export failed: ' + error.toString());
+      }
+      
+      function handleClearSuccess(result) {
+        if (result.success) {
+          alert('Analytics data cleared successfully!');
+          google.script.host.close();
+        } else {
+          alert('Clear failed: ' + (result.error || 'Unknown error'));
+        }
+      }
+      
+      function handleClearError(error) {
+        alert('Clear failed: ' + error.toString());
+      }
+    </script>
+  </body>
+</html>

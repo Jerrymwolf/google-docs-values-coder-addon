@@ -1,0 +1,37 @@
+{
+  "name": "google-docs-values-coder-addon",
+  "version": "1.0.0",
+  "description": "AI-powered Google Docs add-in for collaborative values and behaviors coding using open coding methodology",
+  "main": "Code.gs",
+  "scripts": {
+    "deploy": "clasp push",
+    "setup": "clasp create --type docs --title 'Values & Behaviors Coding Add-in'",
+    "open": "clasp open"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/google-docs-values-coder-addon.git"
+  },
+  "keywords": [
+    "google-docs",
+    "add-in",
+    "values-coding",
+    "qualitative-analysis",
+    "open-coding",
+    "behavioral-event-interview",
+    "BEI",
+    "AI-human-collaboration"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/google-docs-values-coder-addon/issues"
+  },
+  "homepage": "https://github.com/yourusername/google-docs-values-coder-addon#readme",
+  "devDependencies": {
+    "@google/clasp": "^2.4.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
